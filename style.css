@@ -1,0 +1,237 @@
+:root {
+    --bg-blur: blur(25px);
+    --card-bg: rgba(255, 255, 255, 0.06);
+    --card-border: rgba(255, 255, 255, 0.12);
+    --text-main: #ffffff;
+    --text-sub: rgba(255, 255, 255, 0.6);
+    --accent: #6366f1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+    background: #0d0e12;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    color: var(--text-main);
+    overflow: hidden;
+    position: relative;
+    /* Transition ultra-douce pour le changement d'image de fond */
+    transition: background-image 1.5s ease-in-out, filter 1.5s ease-in-out;
+}
+
+/* Style amélioré pour le Slider Manga en arrière-plan complet */
+.manga-slider {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100vh;
+    pointer-events: none;
+}
+
+.manga-slide-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.25; /* Transparence pour ne pas gêner la lisibilité du texte */
+    transition: opacity 1.5s ease-in-out;
+}
+
+/* Petit HUD discret affichant le nom du Manga actif en bas à gauche */
+.manga-slider-hud {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 5;
+}
+
+.manga-slide-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-sub);
+}
+
+/* --- LAYERS MANGA (fond + scanlines + vignette) --- */
+.manga-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.manga-scanlines {
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0,0,0,0) 0px,
+        rgba(0,0,0,0) 2px,
+        rgba(0,0,0,0.12) 3px
+    );
+    mix-blend-mode: multiply;
+    opacity: 0.55;
+    animation: scanlineMove 7s linear infinite;
+}
+
+@keyframes scanlineMove {
+    0% { transform: translateY(0); opacity: 0.45; }
+    50% { opacity: 0.7; }
+    100% { transform: translateY(3px); opacity: 0.5; }
+}
+
+.manga-vignette {
+    background: radial-gradient(circle at center, rgba(0,0,0,0) 35%, rgba(0,0,0,0.65) 100%);
+}
+
+.manga-glow {
+    background: radial-gradient(circle at 50% 10%, rgba(99, 102, 241, 0.15), rgba(13, 14, 18, 0) 55%);
+}
+
+.bg-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: 
+        radial-gradient(circle at center, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.5) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.6) 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+
+/* EN-TÊTE CENTRÉ */
+.header-section {
+    text-align: center;
+    margin-bottom: 2rem;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+
+#clock {
+    font-size: 6.5rem;
+    font-weight: 300;
+    letter-spacing: -3px;
+}
+
+#clock.manga-tick {
+    animation: mangaTick 240ms ease;
+}
+
+@keyframes mangaTick {
+    0% { filter: drop-shadow(0 0 0 rgba(99,102,241,0)); transform: translateY(0); }
+    50% { filter: drop-shadow(0 0 14px rgba(99,102,241,0.55)); transform: translateY(-1px); }
+    100% { filter: drop-shadow(0 0 0 rgba(99,102,241,0)); transform: translateY(0); }
+}
+
+#date-string {
+    font-size: 1.2rem;
+    color: var(--text-sub);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-top: -5px;
+}
+
+#greeting {
+    font-size: 2rem;
+    font-weight: 400;
+    margin-top: 1rem;
+}
+
+/* COULISSES PANNEAU OUTILS */
+.floating-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 10;
+    padding: 1rem 1.5rem;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    color: #fff;
+}
+.floating-btn:hover { background: var(--accent); transform: scale(1.05); }
+
+.side-panel {
+    position: fixed;
+    top: 0; right: -450px;
+    width: 420px; height: 100vh;
+    background: rgba(15, 17, 23, 0.6);
+    backdrop-filter: blur(35px);
+    border-left: 1px solid var(--card-border);
+    z-index: 100;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+}
+.side-panel.open { right: 0; }
+
+.panel-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 2rem; border-bottom: 1px solid var(--card-border); padding-bottom: 1rem;
+}
+#close-panel-btn { background: transparent; font-size: 2rem; color: var(--text-sub); }
+
+.panel-content { display: flex; flex-direction: column; gap: 1.5rem; overflow-y: auto; flex: 1; }
+.glass-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; padding: 1.2rem; }
+
+/* TIMER */
+.timer-card { width: min(550px, 100%); margin: 1rem auto; }
+.timer-top { display: flex; justify-content: space-between; gap: 1rem; }
+.timer-title { font-size: 1.2rem; font-weight: 600; }
+.timer-sub { color: var(--text-sub); font-size: 0.85rem; }
+.timer-duration, .timer-sound-select { background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.15); color: white; padding: 0.5rem; border-radius: 8px; }
+.timer-display { display: flex; justify-content: center; padding: 0.5rem 0; }
+.timer-time { font-size: 3.5rem; font-weight: 300; }
+.timer-actions { display: flex; gap: 1rem; justify-content: center; align-items: center; }
+.btn-reset { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); }
+.timer-sound { display: flex; gap: 0.5rem; align-items: center; }
+
+/* INPUTS ET PARAMETRES GLOBAUX */
+input[type="text"], input[type="number"] { background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.15); padding: 0.6rem; border-radius: 8px; color: white; outline: none; }
+input:focus { border-color: var(--accent); }
+button { background: var(--accent); color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 8px; cursor: pointer; font-weight: 600; }
+
+.todo-input-container { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+.todo-input-container input { flex: 1; }
+#todo-list li { display: flex; justify-content: space-between; padding: 0.5rem; background: rgba(255, 255, 255, 0.02); margin-bottom: 0.4rem; border-radius: 6px; }
+.delete-btn { color: #ff6b6b; cursor: pointer; }
+
+.project-inputs { display: flex; flex-direction: column; gap: 0.5rem; }
+.inline-inputs { display: flex; gap: 0.5rem; }
+.inline-inputs input { width: 50%; }
+.timeline { max-height: 120px; overflow-y: auto; margin-top: 1rem; }
+.project-item { border-left: 3px solid var(--accent); padding-left: 0.8rem; margin-bottom: 0.5rem; }
+
+.feed-item { padding: 0.4rem 0; border-bottom: 1px solid var(--card-border); font-size: 0.8rem; }
+.tag { padding: 0.1rem 0.3rem; font-size: 0.65rem; border-radius: 4px; margin-right: 0.5rem; font-weight: bold; }
+.tag-cyber { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+.tag-dev { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+.hidden { display: none !important; }

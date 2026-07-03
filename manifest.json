@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "ZenSpace - Mon Momentum Personnel",
+  "version": "1.1",
+  "description": "Un tableau de bord magnifique avec tâches, projets passés, cyber-veille et chronomètre manga.",
+  "permissions": [
+    "storage",
+    "notifications"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  }
+}

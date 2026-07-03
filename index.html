@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitano Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <audio id="audio-player" loop></audio>
+
+    <div class="bg-overlay"></div>
+
+    <div class="manga-layer manga-glow" aria-hidden="true"></div>
+    <div class="manga-layer manga-scanlines" aria-hidden="true"></div>
+    <div class="manga-layer manga-vignette" aria-hidden="true"></div>
+
+    <div id="manga-slider" class="manga-slider" aria-hidden="true">
+        <img id="manga-slide-img" class="manga-slide-img" src="assets/naruto.jpg" alt="Manga Background">
+        <div class="manga-slider-hud">
+            <span id="manga-slide-label" class="manga-slide-label">Naruto</span>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <header class="header-section">
+            <h1 id="clock">00:00</h1>
+            <p id="date-string">Mardi, 12 Mai</p>
+            <h2 id="greeting">Bonjour, prépare-toi à briller.</h2>
+        </header>
+
+        <section class="glass-card timer-card" aria-label="Chronomètre Focus">
+            <div class="timer-top">
+                <div>
+                    <h3 class="timer-title">Focus Manga</h3>
+                    <p class="timer-sub">Déclenche ton aura. Respire. Concentre.</p>
+                </div>
+                <div class="timer-select">
+                    <label for="timer-duration" class="sr-only">Durée</label>
+                    <select id="timer-duration" class="timer-duration">
+                        <option value="15">15 min</option>
+                        <option value="25" selected>25 min</option>
+                        <option value="45">45 min</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="timer-display" aria-live="polite">
+                <span id="timer-time" class="timer-time">25:00</span>
+            </div>
+
+            <div class="timer-actions">
+                <button id="btn-start-timer" type="button">Démarrer</button>
+                <button id="btn-reset-timer" type="button" class="btn-reset">Réinitialiser</button>
+
+                <div class="timer-sound">
+                    <label for="manga-sound" class="timer-sound-label">BGM</label>
+                    <select id="manga-sound" class="timer-sound-select">
+                        <option value="none" selected>Off</option>
+                        <option value="jiraya">Jiraya</option>
+                        <option value="Pain">Pain</option>
+                        <option value="Takurama">Takurama</option>
+                        <option value="sangoku">Sangoku</option>
+                        <option value="oroshimaru">Oroshimaru</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <button id="toggle-panel-btn" class="floating-btn">⚡ Mes Outils</button>
+
+        <div id="side-panel" class="side-panel">
+            <div class="panel-header">
+                <h3>Mon Tableau de Bord</h3>
+                <button id="close-panel-btn">×</button>
+            </div>
+            
+            <div class="panel-content">
+                <section id="ritual-box" class="glass-card">
+                    <h3 id="ritual-question">Qu'as-tu mangé de sain ce midi ?</h3>
+                    <div class="input-group">
+                        <input type="text" id="ritual-input" placeholder="Écris ta réponse ici...">
+                        <button id="btn-save-ritual">✓</button>
+                    </div>
+                </section>
+
+                <section class="glass-card widget-todo">
+                    <h3>Objectifs du Jour</h3>
+                    <div class="todo-input-container">
+                        <input type="text" id="todo-input" placeholder="Ajouter une tâche...">
+                        <button id="btn-add-todo">+</button>
+                    </div>
+                    <ul id="todo-list"></ul>
+                </section>
+
+                <section class="glass-card widget-projects">
+                    <h3>Mes Victoires (Projets)</h3>
+                    <div class="project-inputs">
+                        <input type="text" id="proj-title" placeholder="Nom du projet">
+                        <div class="inline-inputs">
+                            <input type="number" id="proj-year" placeholder="Année" value="2026">
+                            <input type="text" id="proj-month" placeholder="Mois">
+                        </div>
+                        <button id="btn-add-project">Inscrire</button>
+                    </div>
+                    <div id="projects-timeline" class="timeline"></div>
+                </section>
+
+                <section class="glass-card widget-feed">
+                    <h3>Veille Tech & Cyber</h3>
+                    <div id="tech-feed" class="feed-container"></div>
+                </section>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
